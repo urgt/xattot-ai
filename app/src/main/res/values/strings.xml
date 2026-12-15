@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Xattot AI</string>
+    <string name="tagline">Ovozni matnga aylantirish</string>
+
+    <string name="recordings">Записи</string>
+    <string name="languages">Языки</string>
+    <string name="search">Поиск</string>
+    <string name="done">Готово</string>
+    <string name="file">Файл</string>
+    <string name="yesterday">Вчера</string>
+    <string name="no_notes_text">Нажмите красную кнопку и говорите: текст появится сразу. Или откройте аудио- или видеофайл.</string>
+    <string name="delete_note_text">Аудио и текст будут удалены.</string>
+    <string name="microphone_title">Нет доступа к микрофону</string>
+    <string name="recording_failed">Не удалось записать</string>
+    <string name="nothing_heard_text">Говорите ближе к телефону или проверьте язык записи.</string>
+    <string name="missing_language">Похоже, это %s. Загрузите язык, и запись переключится на него.</string>
+    <string name="discard_text">Запись и текст не сохранятся.</string>
+    <string name="keep_recording">Продолжить</string>
+    <string name="auto_language_hint">По первым секундам речи</string>
+    <string name="on_phone">На телефоне</string>
+    <string name="with_languages">ещё %s</string>
+    <string name="download_failed">Не загрузилось. Проверьте интернет.</string>
+    <string name="languages_footer">Языки загружаются один раз и работают без интернета. Некоторые идут парой: например, с русским сразу придут английский и украинский. С первым языком загружаются общие файлы, около 7 МБ.</string>
+    <string name="delete_model_text">Языки этой модели можно будет загрузить снова.</string>
+    <string name="welcome_title">Xattot AI</string>
+    <string name="feature_live">Текст сразу</string>
+    <string name="feature_live_text">Слова появляются, пока вы говорите.</string>
+    <string name="feature_offline">Без интернета</string>
+    <string name="feature_offline_text">Речь распознаётся прямо на телефоне.</string>
+    <string name="feature_private">Только у вас</string>
+    <string name="feature_private_text">Аудио и тексты никуда не отправляются.</string>
+    <string name="choose_language">Выберите язык</string>
+    <string name="welcome_footer">Язык загружается один раз, около 35 МБ.</string>
+    <string name="version_title">Версия</string>
+    <string name="quality_hint">«Быстрее» меньше нагружает телефон, но ошибается чаще.</string>
+    <string name="file_transcribing_percent">Расшифровываю… %d%%</string>
+
+    <string name="history">История</string>
+    <string name="models">Модели</string>
+    <string name="settings">Настройки</string>
+    <string name="note">Запись</string>
+
+    <string name="ok">ОК</string>
+    <string name="back">Назад</string>
+    <string name="cancel">Отмена</string>
+    <string name="stop">Стоп</string>
+    <string name="delete">Удалить</string>
+    <string name="save">Сохранить</string>
+    <string name="copy">Копировать</string>
+    <string name="copied">Скопировано</string>
+    <string name="share">Поделиться</string>
+    <string name="share_text">Отправить текст</string>
+    <string name="share_audio">Отправить аудио</string>
+    <string name="export_file">Отправить %s</string>
+    <string name="open_note">Открыть</string>
+    <string name="new_recording">Новая запись</string>
+    <string name="more">Ещё</string>
+
+    <string name="record">Записать</string>
+    <string name="pause">Пауза</string>
+    <string name="resume">Продолжить</string>
+    <string name="open_file">Открыть файл</string>
+    <string name="discard">Отменить запись</string>
+    <string name="discard_question">Удалить эту запись?</string>
+    <string name="preparing">Загружаю модель…</string>
+    <string name="listening">Слушаю…</string>
+    <string name="finishing">Сохраняю…</string>
+    <string name="detecting">Определяю язык…</string>
+    <string name="tap_to_speak">Нажмите на микрофон и говорите</string>
+    <string name="or_open_file">или откройте аудио- или видеофайл</string>
+    <string name="onboarding_title">Скачайте модель распознавания</string>
+    <string name="onboarding_text">Модели работают прямо на телефоне, без интернета. Скачиваются один раз.</string>
+    <string name="all_languages">Все языки</string>
+    <string name="microphone_denied">Разрешите Xattot AI доступ к микрофону в настройках телефона.</string>
+
+    <string name="error_no_model">Сначала скачайте модель распознавания</string>
+    <string name="error_nothing_heard">Речь не распознана</string>
+    <string name="error_failed">Ошибка: %s</string>
+
+    <string name="language">Язык</string>
+    <string name="auto_language">Авто</string>
+    <string name="auto_language_full">Определять автоматически</string>
+    <string name="download_more">Загрузить другие языки</string>
+        <string name="suggestion">Похоже, это %1$s. Скачать модель (%2$s)?</string>
+    <string name="download">Загрузить</string>
+    <string name="retry">Повторить</string>
+
+    <string name="installed">Установленные</string>
+    <string name="recommended">Рекомендуемые</string>
+    <string name="other_languages">Другие языки</string>
+    <string name="search_languages">Поиск языка</string>
+    <string name="models_note">Модели tinyasr скачиваются с GitHub один раз и работают без интернета. С первой моделью докачиваются общие файлы (около 7 МБ).</string>
+    <string name="model_queued">В очереди…</string>
+    <string name="model_downloading">Скачивается… %d%%</string>
+    <string name="delete_model_question">Удалить модель «%s»?</string>
+    <string name="nothing_found">Ничего не найдено</string>
+
+    <string name="search_notes">Поиск по тексту</string>
+    <string name="no_notes">Нет записей</string>
+    <string name="delete_note_question">Удалить запись вместе с аудио?</string>
+    <string name="not_transcribed">Без текста</string>
+    <string name="transcribe">Расшифровать</string>
+    <string name="retranscribe">Расшифровать на другом языке</string>
+    <string name="edit">Редактировать</string>
+    <string name="restore_original">Вернуть распознанный</string>
+    <string name="edited">Изменено вручную</string>
+    <string name="play">Воспроизвести</string>
+
+    <string name="file_decoding">Читаю файл…</string>
+    <string name="file_detecting">Определяю язык…</string>
+    <string name="file_transcribing">Расшифровываю…</string>
+    <string name="missing_model">Похоже, это %s — для этого языка нужна другая модель.</string>
+    <string name="transcription_failed">Не удалось расшифровать</string>
+    <string name="busy">Дождитесь окончания текущей расшифровки</string>
+
+    <string name="uzbek">Узбекский язык</string>
+    <string name="uzbek_variant_mixed">Латиница и русская речь</string>
+    <string name="uzbek_variant_latin">Только латиница</string>
+    <string name="uzbek_variant_cyrillic">Кириллица</string>
+    <string name="uzbek_classic">Писать oʻ, gʻ, sh, ch</string>
+    <string name="uzbek_classic_hint">Вместо букв нового алфавита ö, ğ, ş, ç</string>
+    <string name="recognition">Распознавание</string>
+    <string name="accurate">Точнее</string>
+    <string name="fast">Быстрее</string>
+    <string name="low_power">Режим экономии</string>
+    <string name="low_power_hint">Меньше нагрузка на слабый телефон и батарею</string>
+    <string name="about">О приложении</string>
+    <string name="version">Версия %s</string>
+    <string name="about_text">Речь распознаётся на телефоне библиотеками tinyasr и tinylid (dkaraush). Аудио и тексты никуда не отправляются. Приложение и библиотеки распространяются по лицензии GPL-3.0.</string>
+    <string name="source_code">Исходный код tinyasr</string>
+
+    <string name="notification_channel">Фоновая работа</string>
+    <string name="notification_recording">Идёт запись</string>
+    <string name="notification_paused">Запись на паузе</string>
+    <string name="notification_file">Расшифровка файла</string>
+    <string name="notification_download">Скачивание модели</string>
+</resources>
