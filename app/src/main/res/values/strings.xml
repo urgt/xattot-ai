@@ -97,6 +97,7 @@
     <string name="low_power_hint">Less load on a slow phone and the battery</string>
     <string name="about">About</string>
     <string name="about_text">Speech is recognized on the phone by the tinyasr and tinylid libraries (dkaraush). Audio and text are never sent anywhere. The app and the libraries are distributed under the GPL-3.0 license.</string>
+    <string name="privacy_policy">Privacy policy</string>
     <string name="source_code">Source code</string>
     <string name="notification_channel">Background work</string>
     <string name="notification_recording">Recording</string>

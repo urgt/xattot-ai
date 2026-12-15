@@ -95,6 +95,7 @@
     <string name="low_power_hint">Kuchsiz telefon va batareyaga kamroq yuk</string>
     <string name="about">Ilova haqida</string>
     <string name="about_text">Nutq telefonda tinyasr va tinylid (dkaraush) kutubxonalari yordamida taniladi. Audio va matnlar hech qayerga yuborilmaydi. Ilova va kutubxonalar GPL-3.0 litsenziyasi asosida tarqatiladi.</string>
+    <string name="privacy_policy">Maxfiylik siyosati</string>
     <string name="source_code">Manba kodi</string>
     <string name="notification_channel">Fondagi ishlar</string>
     <string name="notification_recording">Yozilmoqda</string>

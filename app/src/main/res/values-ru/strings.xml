@@ -95,6 +95,7 @@
     <string name="low_power_hint">Меньше нагрузка на слабый телефон и батарею</string>
     <string name="about">О приложении</string>
     <string name="about_text">Речь распознаётся на телефоне библиотеками tinyasr и tinylid (dkaraush). Аудио и тексты никуда не отправляются. Приложение и библиотеки распространяются по лицензии GPL-3.0.</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="source_code">Исходный код</string>
     <string name="notification_channel">Фоновая работа</string>
     <string name="notification_recording">Идёт запись</string>

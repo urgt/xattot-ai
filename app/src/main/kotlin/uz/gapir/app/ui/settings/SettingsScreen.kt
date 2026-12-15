@@ -104,9 +104,15 @@ fun SettingsContent(navigator: Navigator) {
         sectionFooter(R.string.low_power_hint)
 
         sectionHeader(R.string.about)
-        group(listOf(0, 1), key = { "about-$it" }) { row ->
+        group(listOf(0, 1, 2), key = { "about-$it" }) { row ->
             when (row) {
                 0 -> Cell(stringResource(R.string.version_title), trailing = { ValueText(version) })
+                1 -> Cell(
+                    stringResource(R.string.privacy_policy),
+                    titleColor = colors.tint,
+                    trailing = { Chevron() },
+                    onClick = { openLink(context, "https://github.com/urgt/xattot-ai/blob/main/PRIVACY.md") },
+                )
                 else -> Cell(
                     stringResource(R.string.source_code),
                     titleColor = colors.tint,
