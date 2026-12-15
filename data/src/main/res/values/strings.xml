@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_microphone">The microphone is unavailable</string>
+    <string name="error_no_audio">The file has no sound</string>
+</resources>

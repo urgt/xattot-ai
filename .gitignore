@@ -6,3 +6,7 @@ local.properties
 *.iml
 engine/rust/target/
 *.apk
+*.aab
+keystore.properties
+*.jks
+*.keystore

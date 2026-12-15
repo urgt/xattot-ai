@@ -5,14 +5,23 @@ import uz.gapir.core.ModelInfo
 import uz.gapir.core.languageBase
 import uz.gapir.core.languageVariant
 
-private val russian = Locale.forLanguageTag("ru")
+private val translated = setOf("en", "ru", "uz")
+
+/** The language the interface is shown in: the phone's, or English when there is no translation. */
+fun uiLocale(): Locale = Locale.getDefault().takeIf { it.language in translated } ?: Locale.ENGLISH
+
+private fun inUiLanguage(en: String, ru: String, uz: String): String = when (uiLocale().language) {
+    "ru" -> ru
+    "uz" -> uz
+    else -> en
+}
 
 private fun lowercaseName(code: String): String {
     val base = languageBase(code)
-    return Locale.forLanguageTag(base).getDisplayLanguage(russian).ifEmpty { base }
+    return Locale.forLanguageTag(base).getDisplayLanguage(uiLocale()).ifEmpty { base }
 }
 
-private fun String.capitalized() = replaceFirstChar { it.titlecase(russian) }
+private fun String.capitalized() = replaceFirstChar { it.titlecase(uiLocale()) }
 
 fun languageName(code: String): String = lowercaseName(code).capitalized()
 
@@ -20,19 +29,19 @@ fun languageLabel(code: String): String {
     val name = languageName(code)
     val variant = languageVariant(code) ?: return name
     val note = when (variant.lowercase()) {
-        "latin-russian" -> return "$name + русский"
-        "latn" -> "латиница"
-        "cyrl" -> "кириллица"
-        "deva" -> "деванагари"
-        "hira" -> "хирагана"
-        "kana" -> "катакана"
-        "hans" -> "упрощённые иероглифы"
-        "hant" -> "традиционные иероглифы"
-        "bokmål" -> "букмол"
-        "nynorsk" -> "нюнорск"
-        "gulf" -> "Залив"
-        "levantine" -> "левантийский"
-        else -> if (variant.length == 2) Locale.Builder().setRegion(variant).build().getDisplayCountry(russian) else variant
+        "latin-russian" -> return "$name + ${inUiLanguage("Russian", "русский", "ruscha")}"
+        "latn" -> inUiLanguage("Latin", "латиница", "lotin")
+        "cyrl" -> inUiLanguage("Cyrillic", "кириллица", "kirill")
+        "deva" -> inUiLanguage("Devanagari", "деванагари", "devanagari")
+        "hira" -> inUiLanguage("Hiragana", "хирагана", "hiragana")
+        "kana" -> inUiLanguage("Katakana", "катакана", "katakana")
+        "hans" -> inUiLanguage("Simplified", "упрощённые иероглифы", "soddalashtirilgan")
+        "hant" -> inUiLanguage("Traditional", "традиционные иероглифы", "anʼanaviy")
+        "bokmål" -> inUiLanguage("Bokmål", "букмол", "bukmol")
+        "nynorsk" -> inUiLanguage("Nynorsk", "нюнорск", "nyunorsk")
+        "gulf" -> inUiLanguage("Gulf", "Залив", "Fors koʻrfazi")
+        "levantine" -> inUiLanguage("Levantine", "левантийский", "levant")
+        else -> if (variant.length == 2) Locale.Builder().setRegion(variant).build().getDisplayCountry(uiLocale()) else variant
     }
     return "$name · $note"
 }
@@ -52,5 +61,5 @@ fun nativeName(code: String): String {
     return locale.getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) }
 }
 
-/** "английский, украинский" — the other languages a download brings. */
+/** "English, Ukrainian" — the other languages a download brings. */
 fun companionNames(languages: List<String>): String = languages.joinToString(", ") { lowercaseName(it) }

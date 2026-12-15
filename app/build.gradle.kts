@@ -1,7 +1,15 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+val uploadKey = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) file.inputStream().use(::load)
+}
+val bundling = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
 
 android {
     namespace = "uz.gapir.app"
@@ -16,13 +24,24 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+        if (bundling) ndk.abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
     }
     splits {
         abi {
-            isEnable = true
+            isEnable = !bundling
             reset()
             include("arm64-v8a", "armeabi-v7a", "x86_64")
             isUniversalApk = false
+        }
+    }
+    signingConfigs {
+        if (!uploadKey.isEmpty) {
+            create("upload") {
+                storeFile = file(uploadKey.getProperty("storeFile"))
+                storePassword = uploadKey.getProperty("storePassword")
+                keyAlias = uploadKey.getProperty("keyAlias")
+                keyPassword = uploadKey.getProperty("keyPassword")
+            }
         }
     }
     buildTypes {
@@ -30,8 +49,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            // Signed with the debug key so it installs by sideloading; use your own key to publish.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without keystore.properties this falls back to the debug key, which Google Play rejects.
+            signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
         }
     }
     compileOptions {
@@ -45,7 +64,8 @@ android {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }
     androidResources {
-        localeFilters += listOf("ru", "en")
+        localeFilters += listOf("en", "ru", "uz")
+        generateLocaleConfig = true
     }
 }
 

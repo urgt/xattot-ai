@@ -111,7 +111,7 @@ fun SettingsContent(navigator: Navigator) {
                     stringResource(R.string.source_code),
                     titleColor = colors.tint,
                     trailing = { Chevron() },
-                    onClick = { openLink(context, "https://github.com/dkaraush/tinyasr") },
+                    onClick = { openLink(context, "https://github.com/urgt/xattot-ai") },
                 )
             }
         }

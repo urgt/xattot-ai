@@ -23,7 +23,7 @@ fun duration(ms: Long): String {
     }
 }
 
-fun megabytes(bytes: Long): String = "%d МБ".format((bytes + 500_000) / 1_000_000)
+fun megabytes(bytes: Long): String = "%d %s".format((bytes + 500_000) / 1_000_000, if (uiLocale().language == "ru") "МБ" else "MB")
 
 @Composable
 fun shortDate(millis: Long): String {

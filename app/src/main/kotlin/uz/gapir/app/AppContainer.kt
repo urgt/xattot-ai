@@ -36,7 +36,7 @@ class AppContainer(private val app: Application) {
     val models: ModelStore = FileModelStore(File(app.noBackupFilesDir, "models"), CatalogAssets.load(app), scope)
     val notes: NotesRepository = FileNotesRepository(File(app.filesDir, "notes"), scope)
     val settings: SettingsStore = PrefsSettingsStore(app, Settings(lowPower = !engine.hasDotProduct))
-    val dictation = DictationController(scope, engine, AndroidMicrophone(), models, notes, settings)
+    val dictation = DictationController(scope, engine, AndroidMicrophone(app), models, notes, settings)
     val files = FileTranscriber(scope, engine, MediaAudioDecoder(app, NativeResamplers), models, notes, settings)
 
     val work: Flow<Work?> = combine(dictation.state, files.state, models.states, Work::of).distinctUntilChanged()

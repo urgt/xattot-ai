@@ -1,6 +1,7 @@
 package uz.gapir.data
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
@@ -10,7 +11,7 @@ import uz.gapir.core.MicrophoneStream
 import uz.gapir.core.SAMPLE_RATE
 
 /** 16 kHz mono from the voice recognition source, without the phone's noise processing. */
-class AndroidMicrophone : Microphone {
+class AndroidMicrophone(private val context: Context) : Microphone {
     // RECORD_AUDIO is granted before a dictation starts
     @SuppressLint("MissingPermission")
     override fun open(): MicrophoneStream {
@@ -24,7 +25,7 @@ class AndroidMicrophone : Microphone {
         )
         if (record.state != AudioRecord.STATE_INITIALIZED) {
             record.release()
-            throw IOException("Микрофон недоступен")
+            throw IOException(context.getString(R.string.error_microphone))
         }
         record.startRecording()
         return object : MicrophoneStream {

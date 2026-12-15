@@ -26,7 +26,7 @@ class MediaAudioDecoder(private val context: Context, private val resamplers: Re
             extractor.setDataSource(context, Uri.parse(uri), null)
             val track = (0 until extractor.trackCount).firstOrNull {
                 extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true
-            } ?: throw IOException("В файле нет звука")
+            } ?: throw IOException(context.getString(R.string.error_no_audio))
             val format = extractor.getTrackFormat(track)
             extractor.selectTrack(track)
             val duration = if (format.containsKey(MediaFormat.KEY_DURATION)) format.getLong(MediaFormat.KEY_DURATION) else 0L

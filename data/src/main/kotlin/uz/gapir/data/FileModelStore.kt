@@ -132,11 +132,11 @@ class FileModelStore(
         }
         if (sha256(part) != file.sha256) {
             part.delete()
-            throw IOException("Файл повреждён при загрузке, попробуйте ещё раз")
+            throw IOException("Checksum mismatch for ${file.gzName}")
         }
         val unpacked = File(dir, "${file.name}.tmp")
         GZIPInputStream(part.inputStream()).use { input -> unpacked.outputStream().use { input.copyTo(it) } }
-        if (!unpacked.renameTo(path(file))) throw IOException("Не удалось сохранить ${file.name}")
+        if (!unpacked.renameTo(path(file))) throw IOException("Cannot save ${file.name}")
         part.delete()
     }
 
